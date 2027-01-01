@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cables 3D · Cables de acero y ascensores en tres dimensiones</title>
+  <meta name="description" content="Módulos interactivos en 3D sobre cables de acero de ascensor: construcción, torsión, perrillos, tensores, pesacargas, parada por antipatinaje, accesorios W+W, cables especiales y sensores Micelect. Basado en la documentación técnica de la carpeta CABLES.">
+  <meta name="theme-color" content="#0a0f16">
+  <meta property="og:title" content="Cables 3D · Cables de acero y ascensores en tres dimensiones">
+  <meta property="og:description" content="13 módulos interactivos con modelos 3D, animaciones y tablas técnicas extraídas de 15 documentos reales.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#/" onclick="event.preventDefault();document.getElementById('view').focus()" style="position:absolute;left:-999px;top:8px;z-index:99;background:#f5b301;color:#111;padding:8px 12px;border-radius:8px;font-weight:700" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Saltar al contenido</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="#/inicio" data-route="inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="15.2" y="2" width="1.6" height="28" rx="0.8" fill="#f5b301"/>
+          <path d="M4 8.5c4.5-3.2 9-3.2 12 0s7.5 3.2 12 0M4 15.5c4.5-3.2 9-3.2 12 0s7.5 3.2 12 0M4 22.5c4.5-3.2 9-3.2 12 0s7.5 3.2 12 0" stroke="#b9c4d2" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">CABLES <span>3D</span></span>
+        <span class="brand-sub">Ingeniería de ascensores</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <div class="nav-group">Recorrido</div>
+      <a class="nav-item" href="#/inicio" data-route="inicio"><span class="nav-num">00</span><span class="nav-label">Inicio</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/cable" data-route="cable"><span class="nav-num">01</span><span class="nav-label">El cable de acero</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/torsion" data-route="torsion"><span class="nav-num">02</span><span class="nav-label">Torsión y enrollado</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/perrillos" data-route="perrillos"><span class="nav-num">03</span><span class="nav-label">Perrillos y gaza</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/tensores" data-route="tensores"><span class="nav-num">04</span><span class="nav-label">Tensores y terminales</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/pesacargas" data-route="pesacargas"><span class="nav-num">05</span><span class="nav-label">Pesacargas VK-3</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/parada" data-route="parada"><span class="nav-num">06</span><span class="nav-label">Parada TEMP2000</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/accesorios" data-route="accesorios"><span class="nav-num">07</span><span class="nav-label">Accesorios W+W</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/especiales" data-route="especiales"><span class="nav-num">08</span><span class="nav-label">Cables especiales</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/micelect" data-route="micelect"><span class="nav-num">09</span><span class="nav-label">Sensores Micelect</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <div class="nav-group">Consulta</div>
+      <a class="nav-item" href="#/biblioteca" data-route="biblioteca"><span class="nav-num">10</span><span class="nav-label">Biblioteca técnica</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/reto" data-route="reto"><span class="nav-num">11</span><span class="nav-label">Reto · 15 preguntas</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="nav-item" href="#/fuentes" data-route="fuentes"><span class="nav-num">12</span><span class="nav-label">Fuentes</span><span class="nav-tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l2.6 2.5L10 3.5" stroke="#7fe3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="progress-bar"><i id="progress-fill"></i></div>
+      <span id="progress-text">0 de 13 módulos visitados</span>
+      <div style="margin-top:6px"><strong>15 documentos</strong> técnicos convertidos en modelos y tablas.</div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <header class="topbar">
+    <button class="icon-btn" id="menu-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <span class="topbar-title">CABLES <span>3D</span></span>
+  </header>
+
+  <div class="main">
+    <main id="view" class="view" tabindex="-1"></main>
+    <footer class="foot">
+      <span><b>Cables 3D</b> · sitio estático autocontenido, sin CDN ni fuentes externas. Funciona en GitHub Pages.</span>
+      <span>Contenido basado en los 15 documentos de la carpeta <b>CABLES</b>.</span>
+    </footer>
+  </div>
+
+  <script src="js/app.bundle.js"></script>
+</body>
+</html>
