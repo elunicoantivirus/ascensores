@@ -1,0 +1,161 @@
+{
+  "esquema": 1,
+  "fecha": "2027-01-01",
+  "items": [
+    {
+      "id": "proyecto-5",
+      "kind": "proyecto",
+      "href": "proyecto-5/index.html",
+      "num": "05",
+      "kicker": "Proyecto 5",
+      "kindLabel": "Laboratorio 3D",
+      "title": "CC·3D",
+      "sub": "Corriente continua",
+      "desc": "Laboratorio interactivo 3D para aprender corriente continua: resistencia, Ley de Ohm, polímetro, baterías, condensadores, divisores de tensión, relés y puertas lógicas.",
+      "tags": [
+        "Electricidad",
+        "Ley de Ohm",
+        "Polímetro",
+        "Cine 2.0"
+      ],
+      "accent": "#ffd23f",
+      "cta": "Abrir proyecto",
+      "bytes": 1910141,
+      "mtime": 1798797065,
+      "search": "cc·3d corriente continua laboratorio interactivo 3d para aprender corriente continua: resistencia, ley de ohm, polimetro, baterias, condensadores, divisores de tension, reles y puertas logicas. electricidad ley de ohm polimetro cine 2.0 proyecto-5/index.html laboratorio 3d"
+    },
+    {
+      "id": "proyecto-6",
+      "kind": "proyecto",
+      "href": "proyecto-6/index.html",
+      "num": "06",
+      "kicker": "Proyecto 6",
+      "kindLabel": "Laboratorio 3D",
+      "title": "HIDRA·3D",
+      "sub": "Hidráulica de ascensores",
+      "desc": "Siete documentos técnicos de hidráulica de ascensores convertidos en modelos 3D interactivos, procedimientos animados y checkpoints.",
+      "tags": [
+        "Hidráulica",
+        "Modelos 3D",
+        "Procedimientos",
+        "Cine 2.0"
+      ],
+      "accent": "#47c7dc",
+      "cta": "Abrir proyecto",
+      "bytes": 15473,
+      "mtime": 1798689862,
+      "search": "hidra·3d hidraulica de ascensores siete documentos tecnicos de hidraulica de ascensores convertidos en modelos 3d interactivos, procedimientos animados y checkpoints. hidraulica modelos 3d procedimientos cine 2.0 proyecto-6/index.html laboratorio 3d"
+    },
+    {
+      "id": "proyecto-7",
+      "kind": "proyecto",
+      "href": "proyecto-7/index.html",
+      "num": "07",
+      "kicker": "Proyecto 7",
+      "kindLabel": "Laboratorio 3D",
+      "title": "Cables 3D",
+      "sub": "Cables de acero y ascensores",
+      "desc": "Construcción, torsión, perrillos, tensores, pesacargas, parada por antipatinaje y accesorios de cables de acero, explicados en tres dimensiones.",
+      "tags": [
+        "Cables de acero",
+        "Tensores",
+        "Perrillos",
+        "Cine 2.0"
+      ],
+      "accent": "#f59e42",
+      "cta": "Abrir proyecto",
+      "bytes": 7644,
+      "mtime": 1798680557,
+      "search": "cables 3d cables de acero y ascensores construccion, torsion, perrillos, tensores, pesacargas, parada por antipatinaje y accesorios de cables de acero, explicados en tres dimensiones. cables de acero tensores perrillos cine 2.0 proyecto-7/index.html laboratorio 3d"
+    },
+    {
+      "id": "proyecto-8",
+      "kind": "proyecto",
+      "href": "proyecto-8/index.html",
+      "num": "08",
+      "kicker": "Proyecto 8",
+      "kindLabel": "Laboratorio 3D",
+      "title": "REDUCTOR·3D",
+      "sub": "Reductores de ascensor",
+      "desc": "Aula interactiva con 9 modelos 3D, 7 máquinas reales de Sassi, FAYMESA y Montanari y 13 documentos originales para aprender cómo funcionan los reductores.",
+      "tags": [
+        "Reductores",
+        "Máquinas reales",
+        "Simulador",
+        "Cine 2.0"
+      ],
+      "accent": "#ffb703",
+      "cta": "Abrir proyecto",
+      "bytes": 7880,
+      "mtime": 1798200742,
+      "search": "reductor·3d reductores de ascensor aula interactiva con 9 modelos 3d, 7 maquinas reales de sassi, faymesa y montanari y 13 documentos originales para aprender como funcionan los reductores. reductores maquinas reales simulador cine 2.0 proyecto-8/index.html laboratorio 3d"
+    },
+    {
+      "id": "proyecto-9",
+      "kind": "proyecto",
+      "href": "proyecto-9/index.html",
+      "num": "09",
+      "kicker": "Proyecto 9",
+      "kindLabel": "Laboratorio 3D",
+      "title": "Montaje 3D",
+      "sub": "Manuales de montaje Lifttechnik",
+      "desc": "Manuales de montaje de ascensores Lifttechnik convertidos en modelos 3D interactivos: montaje y despiece paso a paso, vista explosionada y páginas originales.",
+      "tags": [
+        "Montaje",
+        "Despiece",
+        "Vista explosionada",
+        "Cine 2.0"
+      ],
+      "accent": "#7cb8ff",
+      "cta": "Abrir proyecto",
+      "bytes": 1394,
+      "mtime": 1798198658,
+      "search": "montaje 3d manuales de montaje lifttechnik manuales de montaje de ascensores lifttechnik convertidos en modelos 3d interactivos: montaje y despiece paso a paso, vista explosionada y paginas originales. montaje despiece vista explosionada cine 2.0 proyecto-9/index.html laboratorio 3d"
+    },
+    {
+      "id": "proyecto-10",
+      "kind": "proyecto",
+      "href": "proyecto-10/index.html",
+      "num": "10",
+      "kicker": "Proyecto 10",
+      "kindLabel": "Laboratorio 3D",
+      "title": "NÉUMA",
+      "sub": "Ascensor neumático de vacío PVE",
+      "desc": "Laboratorio 3D del ascensor neumático de vacío PVE: funcionamiento, modelos, instalación, seguridad y acabados, basado en la documentación del fabricante.",
+      "tags": [
+        "Neumática",
+        "Vacío PVE",
+        "Instalación",
+        "Cine 2.0"
+      ],
+      "accent": "#ff8a5b",
+      "cta": "Abrir proyecto",
+      "bytes": 14948,
+      "mtime": 1798687185,
+      "search": "neuma ascensor neumatico de vacio pve laboratorio 3d del ascensor neumatico de vacio pve: funcionamiento, modelos, instalacion, seguridad y acabados, basado en la documentacion del fabricante. neumatica vacio pve instalacion cine 2.0 proyecto-10/index.html laboratorio 3d"
+    },
+    {
+      "id": "extra:UF1474_v40.html",
+      "kind": "extra",
+      "href": "UF1474_v40.html",
+      "title": "UF 1474 en 3D: mecanismos del ascensor",
+      "sub": "UF1474_v40.html · 3,29 MiB",
+      "desc": "Material HTML adicional detectado automáticamente en docs/. Se abre directamente en el navegador.",
+      "tags": [
+        "HTML",
+        "3,29 MiB",
+        "Raíz de docs"
+      ],
+      "accent": "#5eead4",
+      "kindLabel": "Guía interactiva",
+      "cta": "Abrir guía",
+      "mark": [
+        "UF",
+        "1474"
+      ],
+      "bytes": 3446829,
+      "mtime": 1798162607,
+      "search": "uf 1474 en 3d: mecanismos del ascensor uf1474_v40.html · 3,29 mib material html adicional detectado automaticamente en docs/. se abre directamente en el navegador. html 3,29 mib raiz de docs uf1474_v40.html guia interactiva"
+    }
+  ]
+}

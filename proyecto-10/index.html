@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>NÉUMA · Laboratorio 3D del ascensor neumático</title>
+  <meta name="description" content="Aprende cómo funciona un ascensor neumático de vacío PVE con modelos 3D interactivos, simulaciones de instalación, seguridad y acabados. Basado en la documentación técnica original.">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#lab">Saltar al laboratorio 3D</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#inicio" aria-label="Néuma, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 27V13l9 6 9-6v14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg>
+      </span>
+      <span class="brand-copy"><strong>NÉUMA</strong><small>lab 3D del ascensor neumático</small></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+      <a href="#ruta">Ruta</a>
+      <a href="#lab">Laboratorio 3D</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#reto">Reto</a>
+      <a href="#fuentes">Fuentes</a>
+      <a href="#empresa">Empresa</a>
+    </nav>
+    <div class="header-right">
+      <button class="progress-pill" id="headerProgress" type="button" title="Tu progreso en la ruta">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" class="pill-track"/><circle cx="14" cy="14" r="11" class="pill-value" id="pillValue"/></svg>
+        <span><b id="progressLabel">0/6</b><small>módulos</small></span>
+      </button>
+      <a class="btn btn-dark btn-sm header-cta" href="#lab">Abrir laboratorio</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Documentación PVE convertida en 3D</p>
+          <h1 class="reveal">El ascensor que se <em>impulsa con aire.</em></h1>
+          <p class="hero-lead reveal">Nueve documentos técnicos, dos vídeos y una idea sencilla: <strong>sin foso, sin cuarto de máquinas y sin cables</strong>. Aquí los conviertes en maquetas vivas para entenderlos con las manos.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#lab"><span>Entrar al laboratorio 3D</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+            <a class="btn btn-ghost" href="#ruta">Ver la ruta de aprendizaje</a>
+          </div>
+          <dl class="hero-stats reveal">
+            <div><dt>Modelos</dt><dd>3</dd><small>a escala real</small></div>
+            <div><dt>Módulos</dt><dd>6</dd><small>interactivos</small></div>
+            <div><dt>Fuentes</dt><dd>11</dd><small>convertidas</small></div>
+            <div><dt>Instalación</dt><dd>0</dd><small>backend necesario</small></div>
+          </dl>
+        </div>
+        <div class="hero-visual reveal" id="heroVisual">
+          <div class="hero-frame">
+            <canvas id="heroCanvas" aria-label="Modelo 3D del ascensor PVE37 girando"></canvas>
+            <div class="hero-frame-top">
+              <span class="live-chip"><i></i> Modelo 3D en vivo</span>
+              <span class="mono">PVE37 · CABEZAL</span>
+            </div>
+            <div class="hero-gauge glass-panel">
+              <div class="gauge-head"><span>Cámara sobre la cabina · esquema</span><b id="heroPressure">En reposo</b></div>
+              <div class="gauge-track"><i id="heroGaugeBar"></i></div>
+              <div class="gauge-foot"><span>Más aire</span><span id="heroFloor">Cabina · planta 01</span><span>Más vacío</span></div>
+            </div>
+            <div class="hero-tag tag-a"><span>01</span> Cabina sellada</div>
+            <div class="hero-tag tag-b"><span>02</span> Zona de baja presión</div>
+            <div class="hero-tag tag-c"><span>03</span> Bomba de vacío</div>
+            <div class="hero-drag-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg> Arrastra para girar</div>
+          </div>
+          <div class="hero-caption"><span>PVE37 · Ø 933 mm</span><span>205 kg · 2 personas</span><span>Hasta 5 paradas</span></div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Sin foso</span><i></i><span>Sin cuarto de máquinas</span><i></i><span>Panorámica 360°</span><i></i><span>2–3 días de instalación</span><i></i><span>220 V monofásica</span><i></i><span>Directiva 2006/42/EC</span><i></i><span>Sin foso</span><i></i><span>Sin cuarto de máquinas</span><i></i><span>Panorámica 360°</span><i></i><span>2–3 días de instalación</span><i></i><span>220 V monofásica</span><i></i><span>Directiva 2006/42/EC</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUTA -->
+    <section class="section route" id="ruta">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Ruta de aprendizaje</p>
+            <h2>Seis módulos. <em>Cero</em> manuales aburridos.</h2>
+          </div>
+          <div class="route-progress-box">
+            <div class="route-progress-copy"><span>Tu avance</span><b id="routeProgressText">0 de 6 módulos</b></div>
+            <div class="progress-bar"><i id="routeProgressBar"></i></div>
+            <button class="link-btn" id="resetProgress" type="button">Reiniciar avance</button>
+          </div>
+        </div>
+        <div class="route-grid" id="routeGrid"></div>
+      </div>
+    </section>
+
+    <!-- LABORATORIO -->
+    <section class="section lab-section" id="lab">
+      <div class="container">
+        <div class="section-head lab-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Laboratorio 3D interactivo</p>
+            <h2>Tu mesa de ingeniería, <em>en el navegador.</em></h2>
+            <p class="section-sub">Elige módulo, cambia de modelo y experimenta. Todo se calcula y se dibuja en tiempo real; no hay vídeos pregrabados.</p>
+          </div>
+          <div class="lab-status"><span class="pulse-dot"></span><span id="labStatusText">WebGL activo · Three.js local</span></div>
+        </div>
+        <div class="lab-tabs" id="modeTabs" role="tablist" aria-label="Módulos del laboratorio"></div>
+        <div class="lab-shell" id="labShell">
+          <aside class="lab-side" id="labSide" aria-label="Controles del laboratorio"></aside>
+          <div class="lab-stage" id="labStage">
+            <canvas id="labCanvas" aria-label="Escena 3D interactiva del ascensor neumático"></canvas>
+            <div class="labels-layer" id="labelsLayer" aria-hidden="true"></div>
+            <div class="stage-tools" id="stageTools" aria-label="Herramientas de vista"></div>
+            <div class="stage-hud" id="stageHud"></div>
+            <div class="stage-legend" id="stageLegend"></div>
+            <div class="guide-card" id="guideCard">
+              <div class="guide-top"><span class="guide-kicker" id="guideKicker">Lección 01</span><span class="guide-dots" id="guideDots"></span></div>
+              <h3 id="guideTitle"></h3>
+              <p id="guideText"></p>
+              <div class="guide-actions">
+                <button class="btn btn-sm btn-ghost-light" id="guidePrev" type="button">Anterior</button>
+                <button class="btn btn-sm btn-light" id="guideNext" type="button">Siguiente</button>
+              </div>
+            </div>
+            <div class="stage-toast" id="stageToast" role="status" aria-live="polite"></div>
+            <div class="stage-loading" id="stageLoading"><span class="loader-wheel"></span><p>Cargando laboratorio 3D…</p></div>
+          </div>
+        </div>
+        <p class="lab-footnote">Arrastra para orbitar · rueda para acercar · clic derecho para desplazar. En móvil, un dedo orbita y dos hacen zoom. <span>Los modelos son reconstrucciones didácticas a partir de planos y dossiers, no planos de fabricación.</span></p>
+      </div>
+    </section>
+
+    <!-- MODELOS -->
+    <section class="section models" id="modelos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Catálogo convertido a fichas vivas</p>
+            <h2>Tres tamaños. <em>Una misma idea.</em></h2>
+            <p class="section-sub">Datos cruzados de los tres dossiers, la ficha técnica PVE37 y los cuatro planos de instalación. Cuando dos documentos discrepan, te lo decimos.</p>
+          </div>
+          <button class="btn btn-dark compare-cta" id="compareModelsBtn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v14M13 3v14"/></svg> Comparar a escala real en 3D</button>
+        </div>
+        <div class="model-grid" id="modelGrid"></div>
+        <div class="spec-board">
+          <div class="spec-board-head">
+            <h3>Tabla comparativa completa</h3>
+            <div class="spec-legend"><span><i class="dot dot-v"></i> Dossier / ficha</span><span><i class="dot dot-p"></i> Plano de instalación</span></div>
+          </div>
+          <div class="table-scroll"><table class="spec-table" id="specTable"></table></div>
+          <div class="doc-notes" id="docNotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RETO -->
+    <section class="section quiz-section" id="reto">
+      <div class="container">
+        <div class="quiz-shell">
+          <div class="quiz-intro">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Reto del técnico</p>
+            <h2>¿De verdad lo has <em>entendido?</em></h2>
+            <p>12 preguntas extraídas directamente de los documentos. Cada respuesta te explica el porqué y te dice de qué página sale.</p>
+            <div class="quiz-score-wrap">
+              <div class="quiz-ring" id="quizRing" style="--p:0">
+                <div><b id="quizScore">0</b><span>/ 12</span></div>
+              </div>
+              <div class="quiz-score-copy">
+                <b id="quizRank">Sin empezar</b>
+                <span id="quizRankText">Responde las preguntas y gana tu insignia de técnico neumático.</span>
+              </div>
+            </div>
+            <div class="quiz-facts">
+              <div><b>+10</b><span>puntos por acierto</span></div>
+              <div><b>0</b><span>preguntas al azar: siempre las mismas</span></div>
+              <div><b>1</b><span>explicación tras cada respuesta</span></div>
+            </div>
+            <button class="btn btn-outline-light btn-sm" id="quizReset" type="button">Reiniciar reto</button>
+          </div>
+          <div class="quiz-card" id="quizCard" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUENTES -->
+    <section class="section sources" id="fuentes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Biblioteca de fuentes</p>
+            <h2>Los documentos originales, <em>a un clic.</em></h2>
+            <p class="section-sub">Nada de cajas negras: aquí tienes los 9 PDFs y los 2 vídeos que alimentaron el laboratorio. Ábrelos, compáralos y verifica cada cota.</p>
+          </div>
+          <div class="source-filters" id="sourceFilters" role="tablist" aria-label="Filtrar fuentes"></div>
+        </div>
+        <div class="source-grid" id="sourceGrid"></div>
+        <div class="sources-foot">
+          <p><strong>Nota sobre el acceso directo:</strong> la carpeta original también incluye un archivo <code>.lnk</code> de Windows que apunta a la app de Chrome de PVE; no contiene material didáctico, por eso no se incluye en la biblioteca.</p>
+          <p><strong>Uso educativo:</strong> Néuma es un proyecto independiente no oficial. PVE y sus marcas pertenecen a sus titulares. Para instalar un ascensor real, consulta siempre la documentación vigente del fabricante y a un instalador autorizado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPRESA -->
+    <section class="section company" id="empresa">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> La empresa y la personalización</p>
+            <h2>Un ascensor <em>con luz propia.</em></h2>
+            <p class="section-sub">Lo que la carta Colores 2020 cuenta en sus páginas 2 y 9: la personalización como punto de partida, la presentación de la empresa y los dos puntos de contacto (Europa y USA).</p>
+          </div>
+        </div>
+        <div class="company-grid" id="companyGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 27V13l9 6 9-6v14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><strong>NÉUMA</strong><p>Un laboratorio para entender la ingeniería que sube con aire.</p></div>
+      </div>
+      <div class="footer-meta">
+        <span>Three.js 0.180 · sin CDN · sin backend</span>
+        <span>Listo para GitHub Pages</span>
+        <a href="#inicio">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="source-modal" id="sourceModal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar vista previa">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Este laboratorio necesita JavaScript para dibujar los modelos 3D. Actívalo y recarga la página.</div></noscript>
+  <!-- Script clásico empaquetado (npm run build): funciona por HTTP y abriendo este archivo con doble clic (file://). -->
+  <script defer src="./assets/js/neuma.bundle.js"></script>
+</body>
+</html>
