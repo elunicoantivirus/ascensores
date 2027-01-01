@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>REDUCTOR·3D — Aula interactiva de maquinaria de elevación</title>
+  <meta name="description" content="Aula interactiva para aprender cómo funcionan los reductores de ascensor: 9 modelos 3D, 7 máquinas reales (Sassi, FAYMESA y Montanari), 13 documentos originales, simulador de hueco y 6 lecciones con retos.">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='12' fill='%23ffb703'/%3E%3Cpath d='M24 9.5v20M15.5 18l8.5-8.5L32.5 18' stroke='%230a0e14' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='24' cy='35.5' r='5.2' stroke='%230a0e14' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Las fuentes se cargan según el protocolo: por HTTP, css/fonts.css y los
+    // preloads de assets/fonts/; con doble clic (file://) el navegador bloquea
+    // esos archivos por CORS, así que se usa local/fuentes.css (data: URI).
+    (function () {
+      var d = document;
+      function add(rel, href, attrs) {
+        var el = d.createElement('link');
+        el.rel = rel; el.href = href;
+        if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+        d.head.appendChild(el);
+      }
+      if (location.protocol === 'file:') {
+        d.documentElement.classList.add('is-file');
+        add('stylesheet', 'local/fuentes.css');
+      } else {
+        add('preload', 'assets/fonts/inter-var.woff2', { as: 'font', type: 'font/woff2', crossorigin: '' });
+        add('preload', 'assets/fonts/space-grotesk-var.woff2', { as: 'font', type: 'font/woff2', crossorigin: '' });
+        add('stylesheet', 'css/fonts.css');
+      }
+    })();
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Saltar al contenido</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="REDUCTOR 3D, ir al inicio">
+        <svg class="brand__mark" width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="12" fill="#ffb703"/>
+          <path d="M24 9.5v20" stroke="#0a0e14" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="m15.5 18 8.5-8.5 8.5 8.5" stroke="#0a0e14" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="35.5" r="5.2" stroke="#0a0e14" stroke-width="3"/>
+          <path d="M24 35.5h.01" stroke="#0a0e14" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">REDUCTOR<em>·</em>3D</span>
+          <span class="brand__sub">Aula de maquinaria de elevación</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#/" data-nav="home">Inicio</a>
+        <a href="#/maquinas" data-nav="maquinas">Máquinas</a>
+        <a href="#/comparar" data-nav="comparar">Comparar</a>
+        <a href="#/ruta" data-nav="ruta">Ruta</a>
+        <a href="#/docs" data-nav="docs">Biblioteca</a>
+        <a href="#/progreso" data-nav="progreso">Progreso</a>
+        <a href="#/proyecto" data-nav="proyecto">Proyecto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="progress-pill" href="#/progreso" id="progress-pill" title="Tu progreso en el aula" aria-label="Progreso del aula">
+          <span class="progress-pill__bar"><i id="progress-pill-fill"></i></span>
+          <span class="progress-pill__txt" id="progress-pill-txt">0/6</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <div class="boot">
+      <span class="spinner spinner--lg"></span>
+      <p class="boot__title">Encendiendo el aula…</p>
+      <p class="boot__sub">Cargando modelos 3D y documentos</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#/">
+          <svg class="brand__mark" width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#ffb703"/>
+            <path d="M24 9.5v20" stroke="#0a0e14" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="m15.5 18 8.5-8.5 8.5 8.5" stroke="#0a0e14" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="35.5" r="5.2" stroke="#0a0e14" stroke-width="3"/>
+          </svg>
+          <span class="brand__name">REDUCTOR<em>·</em>3D</span>
+        </a>
+        <p>Aula interactiva construida a partir de los 13 documentos de <code>MAQUINAS/</code>: manuales, fichas, catálogo y planos de reductores de ascensor de Alberto Sassi, FAYMESA y Montanari.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <a href="#/maquinas">Las 7 máquinas</a>
+        <a href="#/comparar">Comparador</a>
+        <a href="#/ruta">Ruta de aprendizaje</a>
+        <a href="#/docs">Biblioteca de PDF</a>
+      </div>
+      <div class="footer-col">
+        <h4>El aula</h4>
+        <a href="#/progreso">Mi progreso e insignias</a>
+        <a href="#/leccion/anatomia">Empezar por la lección 1</a>
+        <a href="#/proyecto">Cómo se hizo y cómo publicarla</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Modelos y datos derivados de la documentación original de cada fabricante. Las cifras no indicadas en los manuales se muestran como «No indicado».</span>
+      <span class="footer-bottom__tag">Estático · Three.js · GitHub Pages</span>
+    </div>
+  </footer>
+
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <noscript>
+    <div class="noscript">Esta aula necesita JavaScript para cargar los modelos 3D y el contenido. Actívalo y recarga la página.</div>
+  </noscript>
+
+  <script>
+    // La web se abre de dos formas con este mismo index.html:
+    //  - http(s):// (GitHub Pages, npm run serve): módulos ES nativos de js/ y
+    //    los GLB de models/ por fetch.
+    //  - file:// (doble clic en index.html): Chrome y Edge bloquean los módulos
+    //    ES, fetch y las fuentes por URL, así que se carga el paquete clásico
+    //    de local/ (generado con `npm run local`: app + Three.js, GLB en
+    //    gzip+base64 y fuentes como data: URI).
+    (function () {
+      var d = document;
+      var s = d.createElement('script');
+      if (location.protocol === 'file:') {
+        s.src = 'local/aula.js';
+        s.onerror = function () {
+          d.body.classList.add('app-ready');
+          var app = d.getElementById('app');
+          if (app) app.innerHTML = '<section class="section"><div class="container notfound"><span class="nf__code">local</span><h1>Falta el paquete local</h1><p>Ejecuta <code>npm run local</code> en la carpeta del proyecto y recarga esta página.</p></div></section>';
+        };
+      } else {
+        s.type = 'module';
+        s.src = 'js/app.js';
+      }
+      d.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* ===========================================================================
+   fonts.css — las 3 fuentes variables locales para servir por HTTP.
+   Va aparte de style.css para que al abrir index.html con doble clic (file://)
+   no se pidan por URL (el navegador las bloquea por CORS): en ese caso
+   index.html carga local/fuentes.css, con las fuentes incrustadas en data:.
+   =========================================================================== */
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
